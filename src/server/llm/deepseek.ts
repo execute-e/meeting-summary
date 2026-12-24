@@ -1,10 +1,9 @@
 import "server-only";
 import OpenAI from "openai";
-import {
-  type CompleteJson,
-  LlmError,
-  type LlmErrorReason,
-} from "./llm-client";
+import { getErrorReason } from "./get-error-reason";
+import type { CompleteJson } from "./llm-client";
+import { LlmError } from "./llm-error";
+import { parseJson } from "./parse-json";
 
 const BASE_URL = "https://api.deepseek.com";
 const DEFAULT_MODEL = "deepseek-v4-pro";
@@ -25,26 +24,6 @@ function createClient(): OpenAI {
     timeout: TIMEOUT_MS,
     maxRetries: 0,
   });
-}
-
-function getErrorReason(error: unknown): LlmErrorReason {
-  if (error instanceof OpenAI.APIConnectionTimeoutError) return "timeout";
-  if (
-    error instanceof OpenAI.APIError &&
-    (error.status === 429 || error.status === 503)
-  ) {
-    return "overloaded";
-  }
-  return "unavailable";
-}
-
-function parseJson(content: string | null | undefined): unknown {
-  try {
-    return JSON.parse(content ?? "");
-  } catch {
-    // * no cause: the message of a SyntaxError quotes the text of the meeting
-    throw new LlmError("invalid-response");
-  }
 }
 
 export const completeJsonWithDeepseek: CompleteJson = async ({

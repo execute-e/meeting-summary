@@ -1,5 +1,6 @@
 export { createMeetingSummary } from "./api/meeting-summary-api";
 export { formatSummary } from "./lib/format-summary";
+export { getPersonMarkers } from "./lib/person-markers";
 export {
   meetingSummarySchema,
   transcriptSchema,

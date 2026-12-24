@@ -8,6 +8,11 @@
   --border: #e9e9e7;
   --marker: #ffe14d;
   --marker-date: #9debc4;
+  --marker-person-1: #ffe14d;
+  --marker-person-2: #ffb5d5;
+  --marker-person-3: #a8d5ff;
+  --marker-person-4: #ffc078;
+  --marker-person-5: #d6c2ff;
   --destructive: #b3261e;
 }
 
@@ -24,19 +29,37 @@
   --font-sans: var(--font-golos), sans-serif;
   --font-display: var(--font-geologica), sans-serif;
 
-  --animate-reading: reading 4.8s ease-in-out infinite both;
+  --animate-notice: notice 1.6s ease-out both;
+
+  @keyframes notice {
+    0% {
+      opacity: 0;
+      transform: translateY(0.5rem);
+    }
+    12%,
+    65% {
+      opacity: 1;
+      transform: none;
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-0.25rem);
+    }
+  }
+
+  --animate-reading: reading 4s linear infinite both;
 
   @keyframes reading {
     0% {
-      transform: scaleX(0);
+      background-size: 0 100%;
     }
-    12%,
-    80% {
-      transform: scaleX(1);
+    80%,
+    90% {
+      background-size: 100% 100%;
       opacity: 1;
     }
     100% {
-      transform: scaleX(1);
+      background-size: 100% 100%;
       opacity: 0;
     }
   }
@@ -80,7 +103,7 @@
   background: linear-gradient(var(--marker), var(--marker)) no-repeat;
 }
 
-/* a highlighter stroke: yellow for people, green (marker-date) for dates */
+/* a highlighter stroke: each person has a colour, green (marker-date) is for dates */
 @utility marker {
   /* narrower than a space, so that it does not touch the next word */
   padding: 0.1em 0.16em;

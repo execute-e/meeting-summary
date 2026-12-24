@@ -5,35 +5,42 @@ import {
   type MeetingSummary,
 } from "@/src/entities/meeting-summary";
 import { Button } from "@/src/shared/components/ui/button";
-import { useState } from "react";
+import { useNotice } from "@/src/shared/hooks/useNotice";
 
-type CopyStatus = "idle" | "copied" | "failed";
-
-const LABELS: Record<CopyStatus, string> = {
-  idle: "Скопировать",
-  copied: "Скопировано",
-  failed: "Не удалось скопировать",
-};
+// * equal to the duration of animate-notice
+const NOTICE_MS = 1600;
 
 interface CopySummaryButtonProps {
   summary: MeetingSummary;
 }
 
 export function CopySummaryButton({ summary }: CopySummaryButtonProps) {
-  const [status, setStatus] = useState<CopyStatus>("idle");
+  const { notice, showNotice } = useNotice(NOTICE_MS);
 
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(formatSummary(summary));
-      setStatus("copied");
+      showNotice("Скопировано");
     } catch {
-      setStatus("failed");
+      showNotice("Не удалось скопировать");
     }
   };
 
   return (
-    <Button variant="link" onClick={copy} onBlur={() => setStatus("idle")}>
-      <span aria-live="polite">{LABELS[status]}</span>
-    </Button>
+    <div className="relative inline-flex">
+      <Button variant="link" onClick={copy}>
+        Скопировать
+      </Button>
+      <span
+        role="status"
+        className="pointer-events-none absolute right-0 bottom-full text-sm whitespace-nowrap"
+      >
+        {notice && (
+          <span key={notice.id} className="block animate-notice">
+            {notice.text}
+          </span>
+        )}
+      </span>
+    </div>
   );
 }

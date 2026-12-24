@@ -11,4 +11,4 @@ export const completeJson: CompleteJson = isMockEnabled
   ? completeJsonWithMock
   : completeJsonWithDeepseek;
 
-export { LlmError, type LlmErrorReason } from "./llm-client";
+export { LlmError, type LlmErrorReason } from "./llm-error";

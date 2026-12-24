@@ -2,7 +2,8 @@ import {
   type MeetingSummary,
   meetingSummarySchema,
 } from "@/src/entities/meeting-summary/model/schema";
-import { type CompleteJson, LlmError } from "../llm/llm-client";
+import type { CompleteJson } from "../llm/llm-client";
+import { LlmError } from "../llm/llm-error";
 import { SYSTEM_PROMPT } from "./prompt";
 
 export async function summarizeMeeting(

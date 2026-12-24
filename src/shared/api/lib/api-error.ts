@@ -1,10 +1,9 @@
+import { FALLBACK_MESSAGE } from "../const/error-messages";
+
 export interface ApiErrorShape {
   statusCode: number;
   message: string;
 }
-
-const FALLBACK_MESSAGE =
-  "Сервер не смог обработать запрос. Попробуйте ещё раз.";
 
 export class ApiError extends Error {
   constructor(

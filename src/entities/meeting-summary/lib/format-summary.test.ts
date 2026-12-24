@@ -1,5 +1,6 @@
 import { expect, it } from "vitest";
-import { formatSummary, NO_TASKS_MESSAGE } from "./format-summary";
+import { NO_TASKS_MESSAGE } from "../const/messages";
+import { formatSummary } from "./format-summary";
 
 it("adds the assignee and the deadline only when they are known", () => {
   const text = formatSummary({

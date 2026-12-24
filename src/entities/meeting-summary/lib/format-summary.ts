@@ -1,6 +1,5 @@
+import { NO_TASKS_MESSAGE } from "../const/messages";
 import type { MeetingSummary, MeetingTask } from "../model/schema";
-
-export const NO_TASKS_MESSAGE = "На встрече не обсуждали задачи.";
 
 function formatTask({ title, assignee, deadline }: MeetingTask): string {
   const owner = assignee ? `${assignee}: ` : "";
