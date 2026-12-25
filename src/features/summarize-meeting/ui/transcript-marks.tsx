@@ -3,9 +3,8 @@ import {
   type MeetingSummary,
 } from "@/src/entities/meeting-summary";
 import { cn } from "cn";
-import { type Ref, useCallback, useMemo, useState } from "react";
+import { type Ref, useMemo } from "react";
 import { markTranscript } from "../lib/mark-transcript";
-import { ReadingStroke } from "./reading-stroke";
 
 interface TranscriptMarksProps {
   ref: Ref<HTMLDivElement>;
@@ -32,14 +31,6 @@ export function TranscriptMarks({
   );
   const getPersonMarker = useMemo(() => getPersonMarkers(tasks), [tasks]);
 
-  // * the stroke outlives the request to reach the end of the text, but after an
-  // * error it stops at once: nothing was read
-  const [isStrokeShown, setIsStrokeShown] = useState(false);
-  const hasAnswer = tasks !== NO_TASKS;
-  if (isReading && !isStrokeShown) setIsStrokeShown(true);
-  if (!isReading && !hasAnswer && isStrokeShown) setIsStrokeShown(false);
-  const hideStroke = useCallback(() => setIsStrokeShown(false), []);
-
   return (
     <div
       ref={ref}
@@ -49,12 +40,8 @@ export function TranscriptMarks({
         className,
       )}
     >
-      {isStrokeShown ? (
-        <ReadingStroke
-          transcript={transcript}
-          isDone={!isReading}
-          onFinish={hideStroke}
-        />
+      {isReading ? (
+        <span className="marker-flat animate-reading">{transcript}</span>
       ) : (
         parts.map(({ text, mark }, index) =>
           mark ? (

@@ -42,20 +42,14 @@
     }
   }
 
-  --animate-reading: reading 4s linear infinite both;
+  --animate-reading: reading 0.9s ease-in-out infinite alternate;
 
   @keyframes reading {
-    0% {
-      background-size: 0 100%;
-    }
-    80%,
-    90% {
-      background-size: 100% 100%;
-      opacity: 1;
-    }
-    100% {
-      background-size: 100% 100%;
+    from {
       opacity: 0;
+    }
+    to {
+      opacity: 1;
     }
   }
 }

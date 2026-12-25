@@ -1,11 +1,6 @@
 import type { MeetingSummary } from "@/src/entities/meeting-summary";
 import { cn } from "cn";
-import {
-  type KeyboardEvent,
-  type UIEvent,
-  useEffect,
-  useRef,
-} from "react";
+import { type KeyboardEvent, type UIEvent, useRef } from "react";
 import type { UseFormRegisterReturn } from "react-hook-form";
 import { TEXT_LAYOUT } from "../const/text-layout";
 import { isSubmitKey } from "../lib/is-submit-key";
@@ -28,14 +23,7 @@ export function TranscriptField({
   isInvalid,
   errorId,
 }: TranscriptFieldProps) {
-  const containerRef = useRef<HTMLDivElement>(null);
   const marksRef = useRef<HTMLDivElement>(null);
-
-  // * after a paste the end is visible, but the reading stroke starts at the top
-  useEffect(() => {
-    if (isPending)
-      containerRef.current?.querySelector("textarea")?.scrollTo(0, 0);
-  }, [isPending]);
 
   const syncMarks = (event: UIEvent<HTMLTextAreaElement>) =>
     marksRef.current?.scrollTo(0, event.currentTarget.scrollTop);
@@ -50,7 +38,6 @@ export function TranscriptField({
 
   return (
     <div
-      ref={containerRef}
       className="relative h-[36svh] min-h-40 overflow-hidden rounded-t-2xl lg:h-auto lg:min-h-0 lg:flex-1"
     >
       <TranscriptMarks
