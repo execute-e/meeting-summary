@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
-import { PERSON_COLORS } from "../const/person-colors";
 import type { MeetingTask } from "../model/schema";
+import { getPersonColor } from "./get-person-color";
 
 // * the colour depends only on the order of people in the tasks, so the source
 // * text and the results agree without sharing state
@@ -9,8 +9,7 @@ export function getPersonMarkers(tasks: MeetingTask[]) {
 
   for (const { assignee } of tasks) {
     const key = assignee?.toLowerCase();
-    if (key && !colors.has(key))
-      colors.set(key, PERSON_COLORS[colors.size % PERSON_COLORS.length]);
+    if (key && !colors.has(key)) colors.set(key, getPersonColor(colors.size));
   }
 
   return (name: string) =>
